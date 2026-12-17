@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling>=1.23.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "firecastrl-env"
+version = "1.0.0"
+description = "Physics informed Wildfire environment compatible with Gymnasium"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Shreyas Bellary Manjunath", email = "sbellary@buffalo.edu"},
+  { name = "Shaurya Mathur", email = "smathur4@buffalo.edu"}
+]
+dependencies = [
+  "gymnasium>=0.29.0",
+  "numpy>=1.23",
+  "pillow>=9.0.0",
+  "websockets>=11.0",
+  "requests>=2.28.0",
+  "pygame>=2.5.0",
+  "urllib3<2",
+  "pandas>=2.3.3",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["firecastrl_env"]
+
+[tool.hatch.build]
+include = [
+  "+firecastrl_env/**/*.py",
+  "+firecastrl_env/web_dist/**/*",
+  "+firecastrl_env/envs/training_environments/*.png"
+]
+
+[project.urls]
+Homepage = "https://github.com/aisystems-lab/wildfire-env"
+Repository = "https://github.com/aisystems-lab/wildfire-env"
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = [
+  "E",   # pycodestyle errors
+  "W",   # pycodestyle warnings
+  "F",   # pyflakes (unused imports, undefined names, etc.)
+  "I",   # isort (import ordering)
+  "UP",  # pyupgrade (modernise syntax)
+  "B",   # flake8-bugbear (likely bugs)
+]
+ignore = [
+  "E501", # line too long — handled by formatter
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.15.10",
+]
